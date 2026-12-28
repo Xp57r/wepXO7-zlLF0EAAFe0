@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إلى نور</title>
+<meta name="claude:search" content="A New Year 2027 romantic gift page in Iraqi Arabic. It has a countdown, fireworks, an envelope with a typed letter, funny choice questions and a playful final question, in maroon and pink colors.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#3d0814}body{background:radial-gradient(circle at 50% 35%,#7a1430,#3d0814 75%) fixed #3d0814;min-height:100vh;color:#fdf0f3;font-family:Tajawal,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+section{display:none;position:relative;min-height:100vh;min-height:100svh;padding:40px 20px;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+section.on{display:flex;animation:in 1.2s ease}
+@keyframes in{from{opacity:0;transform:scale(.96)}}
+h1,h2,.letter{font-family:'Aref Ruqaa',serif}
+h1{font-size:52px;color:#ffc2cf;line-height:1.6}h2{font-size:34px;color:#ffc2cf}
+button{font:700 18px Tajawal,sans-serif;border:0;border-radius:40px;padding:13px 34px;background:#ff7f9c;color:#2a0c1c;cursor:pointer}
+.clock{display:flex;gap:10px;direction:ltr}
+.clock div{width:70px;padding:12px 0;border:1px solid #ff7f9c66;border-radius:14px;font-size:28px}
+.clock small{display:block;font-size:12px;opacity:.7}
+#env{width:270px;height:180px;background:#b0214a;box-shadow:0 16px 36px #0007;border-radius:10px;position:relative;cursor:pointer;animation:float 3s ease-in-out infinite;border:0;padding:0}
+#env:before{content:"";position:absolute;inset:0 0 auto;height:100px;background:#d13c66;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:absolute;top:68px;left:110px;width:50px;height:50px;border-radius:50%;background:#ffd9a0;color:#a32a55;font-size:28px;line-height:50px}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+.letter{background:#fff6ee;color:#4a1830;border-radius:8px;padding:28px 22px;max-width:380px;width:100%;font-size:21px;line-height:2.1;white-space:pre-line;text-align:right;min-height:430px}
+#no{background:transparent;color:#fdf0f3;border:1px dashed #ff7f9c;transition:.25s}
+#msg{min-height:26px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<section id="s1" class="on">
+  <h2>باقي شوية على 2027</h2>
+  <div class="clock" id="clock"></div>
+  <p>هديتج تنفتح الساعة 12 بالضبط، لا تستعجلين يا روحي</p>
+</section>
+
+<section id="s2"><h1>كل عام وانتِ حبيبتي<br>يا نور</h1><button data-go="s3">عندي إلج شي</button></section>
+
+<section id="s3"><h2>إلى نور</h2><button id="env" aria-label="افتحي الظرف"><span>♥</span></button><p>دوسي على الظرف</p></section>
+
+<section id="s4"><div class="letter" id="letter"></div><button data-go="s5" id="next" hidden>عندي سؤال إلج</button></section>
+
+<section id="s5"><h1 id="q" aria-live="polite"></h1><div id="face" style="font-size:80px"></div><div id="ans" style="display:flex;flex-direction:column;gap:14px;align-items:center"></div></section>
+
+<section id="s6">
+  <h1>تبقين ويايه<br>2027 وكل العمر؟</h1>
+  <button id="yes">إي أكيد ♥</button>
+  <button id="no">خل أفكر</button>
+  <p id="msg"></p>
+</section>
+
+<section id="s7"><h1>أحبج يا نور</h1><p style="font-size:20px;line-height:2;max-width:340px">چنت أدري راح تگولين إي.<br>سنة سعيدة عليج يا روحي روحي، والله يخليج إلي ويكتبنا لبعض.</p><h2>حبيبج حسوني ♥</h2><div style="position:absolute;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));font:700 22px 'Aref Ruqaa',serif;color:#ffd9a0">نوره وحسوني</div></section>
+
+<script>
+/* ===== عدّل من هنا ===== */
+const LETTER = `نوري،
+
+السنة خلصت بسرعة، بس أحلى شي بيها إنتِ.
+
+إنتِ الوحيدة اللي من أشوف اسمها أبتسم بدون ما أحس، ومن أسمع صوتها يروح كل تعبي.
+
+شكراً على صبرج وياي، وعلى كل ضحكة، وحتى على زعلج الحلو.
+
+ما أريد من 2027 شي هواي.. أريدج بيها وبس.
+
+حبيبج حسوني`;
+
+/* ====================== */
+
+const $=id=>document.getElementById(id);
+const go=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+
+// أسئلة حسوني
+const QA={
+  a:{q:'تردين حسوني؟',f:'🥺',o:[['لا','b'],['ما أريده، خل يولي','b']]},
+  b:{q:'ها متردين حسوني؟',f:'😒',o:[['أشاقه والله أريده','s6'],['إي ما أريده','c']]},
+  c:{q:'هاي صدگ متردي؟!',f:'😭💔',o:[['أشاقه وياك 😂','s6'],['لا لا، أحبك','s6']]}
+};
+function ask(k){
+  const d=QA[k];$('q').textContent=d.q;$('face').textContent=d.f;$('ans').innerHTML='';
+  d.o.forEach(([t,to])=>{
+    const b=document.createElement('button');b.textContent=t;
+    b.onclick=()=>to==='s6'?go('s6'):ask(to);
+    $('ans').append(b);
+  });
+  $('s5').animate([{transform:'translateX(-14px)'},{transform:'translateX(14px)'},{transform:'translateX(-8px)'},{transform:'none'}],450);
+}
+$('next').addEventListener('click',()=>ask('a'));
+
+// العد التنازلي
+const end=new Date(2027,0,1).getTime();
+let timer;
+function tick(){
+  let d=Math.max(0,end-Date.now());
+  if(!d||location.hash==='#preview'){clearInterval(timer);setTimeout(()=>{go('s2');boom(7)},d?1500:200)}
+  const s=Math.floor(d/1000);
+  $('clock').innerHTML=[[s/86400,'يوم'],[s/3600%24,'ساعة'],[s/60%60,'دقيقة'],[s%60,'ثانية']].reverse().reverse()
+    .map(([v,n])=>`<div>${String(Math.floor(v)).padStart(2,'0')}<small>${n}</small></div>`).join('');
+}
+
+// نغمة ناعمة
+let ac;
+function chime(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  [523,659,784,1047,988,784,880,1047].forEach((f,i)=>{
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.38;
+    o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2);
+  })}catch(e){}
+}
+
+$('env').onclick=()=>{
+  chime();go('s4');let i=0;
+  const t=setInterval(()=>{
+    $('letter').textContent=LETTER.slice(0,++i);
+    if(i>=LETTER.length){clearInterval(t);$('next').hidden=false}
+  },45);
+};
+
+// الزر الهربان
+const lines=['متأكدة؟ فكري زين','ولج لا تسوينها بيه','گلبي ما يتحمل','الزر استحى وراح، بقت بس إي ♥'];
+let n=0;
+$('no').onclick=()=>{
+  $('msg').textContent=lines[n];
+  $('no').style.transform=`translate(${[70,-70,50,0][n]}px,${[0,8,-6,0][n]}px) scale(${1-n*.15})`;
+  $('yes').style.transform=`scale(${1+(n+1)*.1})`;
+  if(++n===4) $('no').hidden=true;
+};
+$('yes').onclick=()=>{go('s7');chime();boom(12)};
+
+// قلوب طايرة وألعاب نارية
+const c=$('c'),x=c.getContext('2d');let p=[];
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+function boom(k){
+  for(let j=0;j<k;j++)setTimeout(()=>{
+    const X=Math.random()*c.width,Y=Math.random()*c.height*.6,h=['#ffd9a0','#ff7f9c','#ffffff'][j%3];
+    for(let i=0;i<50;i++){const a=i/50*6.28,v=1+Math.random()*3;p.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:80,h,g:.03})}
+  },j*350);
+}
+(function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  if(Math.random()<.05)p.push({x:Math.random()*c.width,y:c.height+10,vx:0,vy:-1,l:600,h:'#ff7f9c55',g:0,heart:1});
+  p=p.filter(q=>q.l-->0);
+  for(const q of p){q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;x.fillStyle=q.h;
+    if(q.heart){x.font='18px serif';x.fillText('♥',q.x,q.y)}else x.fillRect(q.x,q.y,3,3)}
+  requestAnimationFrame(draw);
+})();
+
+tick();if(location.hash!=='#preview'&&Date.now()<end)timer=setInterval(tick,1000);
+</script>
+</body>
+</html>
